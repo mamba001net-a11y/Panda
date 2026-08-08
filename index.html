@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PANDAFOOD — неоновая доставка</title>
+    <style>
+        /* ----- RESET ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #0b0b0b;
+            font-family: 'Courier New', monospace;
+            color: #e0e0e0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        a {
+            color: #ffcc00;
+            text-decoration: none;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        /* ----- ЛЕТАЮЩАЯ ЕДА (ФОН) ----- */
+        #food-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .food-item {
+            position: absolute;
+            font-size: 2.8rem;
+            opacity: 0.12;
+            animation: floatFood 20s infinite linear;
+            user-select: none;
+        }
+        @keyframes floatFood {
+            0% {
+                transform: translateY(110vh) rotate(0deg) scale(0.8);
+                opacity: 0.05;
+            }
+            10% {
+                opacity: 0.18;
+            }
+            90% {
+                opacity: 0.18;
+            }
+            100% {
+                transform: translateY(-20vh) rotate(720deg) scale(1.3);
+                opacity: 0;
+            }
+        }
+        .food-item:nth-child(1) {
+            left: 5%;
+            animation-duration: 22s;
+            font-size: 3.2rem;
+        }
+        .food-item:nth-child(2) {
+            left: 18%;
+            animation-duration: 26s;
+            animation-delay: 3s;
+            font-size: 2.4rem;
+        }
+        .food-item:nth-child(3) {
+            left: 32%;
+            animation-duration: 19s;
+            animation-delay: 6s;
+            font-size: 3.6rem;
+        }
+        .food-item:nth-child(4) {
+            left: 48%;
+            animation-duration: 24s;
+            animation-delay: 2s;
+            font-size: 2.2rem;
+        }
+        .food-item:nth-child(5) {
+            left: 62%;
+            animation-duration: 21s;
+            animation-delay: 8s;
+            font-size: 3.0rem;
+        }
+        .food-item:nth-child(6) {
+            left: 76%;
+            animation-duration: 27s;
+            animation-delay: 4s;
+            font-size: 2.6rem;
+        }
+        .food-item:nth-child(7) {
+            left: 88%;
+            animation-duration: 23s;
+            animation-delay: 10s;
+            font-size: 3.4rem;
+        }
+        .food-item:nth-child(8) {
+            left: 42%;
+            animation-duration: 28s;
+            animation-delay: 7s;
+            font-size: 2.0rem;
+        }
+
+        /* ----- ЗАСТАВКА ----- */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0b0b0b;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 1s ease;
+        }
+        #loader.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #loader .glitch {
+            font-size: 4rem;
+            font-weight: 700;
+            color: #ffcc00;
+            text-shadow: 0 0 20px #ffcc00, 0 0 60px #ffcc00, 0 0 80px #ff8800;
+            animation: glitch 1.8s infinite;
+            letter-spacing: 10px;
+        }
+        @keyframes glitch {
+            0% {
+                transform: skew(0deg);
+                text-shadow: 0 0 20px #ffcc00, 0 0 60px #ff8800;
+            }
+            15% {
+                transform: skew(3deg, -1deg);
+                text-shadow: 0 0 30px #ff8800, 0 0 80px #ff4400;
+            }
+            30% {
+                transform: skew(-2deg, 2deg);
+                text-shadow: 0 0 20px #ffcc00, 0 0 60px #ff8800;
+            }
+            50% {
+                transform: skew(0deg);
+                text-shadow: 0 0 40px #ffcc00, 0 0 100px #ff8800;
+            }
+            70% {
+                transform: skew(-1deg, -2deg);
+                text-shadow: 0 0 20px #ff8800, 0 0 70px #ff4400;
+            }
+            100% {
+                transform: skew(0deg);
+                text-shadow: 0 0 20px #ffcc00, 0 0 60px #ff8800;
+            }
+        }
+        #loader .sub {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            color: #ffcc00;
+            opacity: 0.6;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+        #loader .progress {
+            margin-top: 30px;
+            width: 240px;
+            height: 4px;
+            background: #1a1a1a;
+            border-radius: 2px;
+            overflow: hidden;
+            box-shadow: 0 0 20px #ffcc00;
+        }
+        #loader .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: #ffcc00;
+            box-shadow: 0 0 30px #ffcc00;
+            animation: load 3.5s ease-in-out forwards;
+        }
+        @keyframes load {
+            0% {
+                width: 0%;
+            }
+            80% {
+                width: 85%;
+            }
+            100% {
+                width: 100%;
+            }
+        }
+
+        /* ----- ОСНОВНОЙ КОНТЕНТ ----- */
+        .main-content {
+            position: relative;
+            z-index: 1;
+            display: none;
+            padding: 20px 0 50px;
+        }
+        .main-content.active {
+            display: block;
+        }
+
+        /* ----- ШАПКА ----- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 2px solid rgba(255, 204, 0, 0.25);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .logo {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #ffcc00;
+            text-shadow: 0 0 30px #ffcc00, 0 0 60px #ff8800;
+            letter-spacing: 4px;
+        }
+        .logo span {
+            color: #ff6600;
+            text-shadow: 0 0 30px #ff6600, 0 0 60px #ff3300;
+        }
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .phone-link {
+            color: #ffcc00;
+            font-size: 1.1rem;
+            border: 2px solid #ffcc00;
+            padding: 6px 14px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+        .phone-link:hover {
+            background: #ffcc00;
+            color: #0b0b0b;
+            box-shadow: 0 0 30px #ffcc00;
+        }
+        nav {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        nav a {
+            font-size: 1.1rem;
+            padding: 8px 16px;
+            border: 2px solid rgba(255, 204, 0, 0.2);
+            border-radius: 6px;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ffcc00;
+            cursor: pointer;
+        }
+        nav a:hover,
+        nav a.active {
+            background: #ffcc00;
+            color: #0b0b0b;
+            box-shadow: 0 0 40px #ffcc00;
+            border-color: #ffcc00;
+        }
+
+        /* ----- СТРАНИЦЫ ----- */
+        .page {
+            display: none;
+            padding: 40px 0;
+            animation: fadeUp 0.5s ease;
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .page h2 {
+            font-size: 2.6rem;
+            color: #ffcc00;
+            text-shadow: 0 0 30px #ffcc00, 0 0 60px #ff8800;
+            margin-bottom: 30px;
+            letter-spacing: 3px;
+        }
+
+        /* ----- КАТЕГОРИИ + КАРТОЧКИ ----- */
+        .category-section {
+            margin-bottom: 50px;
+        }
+        .category-title {
+            font-size: 1.8rem;
+            color: #ffcc00;
+            border-bottom: 2px solid rgba(255, 204, 0, 0.2);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .category-title span {
+            font-size: 2rem;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 25px;
+        }
+        .card {
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid rgba(255, 204, 0, 0.12);
+            border-radius: 14px;
+            padding: 14px 14px 18px;
+            backdrop-filter: blur(4px);
+            transition: 0.3s;
+            cursor: pointer;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .card:hover {
+            border-color: #ffcc00;
+            box-shadow: 0 0 50px rgba(255, 204, 0, 0.15);
+            transform: translateY(-6px) scale(1.02);
+        }
+        .card .sticker {
+            font-size: 3rem;
+            margin-bottom: 6px;
+            line-height: 1;
+        }
+        .card .title {
+            font-size: 1.1rem;
+            color: #ffcc00;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .card .price {
+            font-size: 1.2rem;
+            color: #ff6600;
+            text-shadow: 0 0 20px #ff6600;
+        }
+
+        /* ----- МОДАЛЬНОЕ ОКНО (С ФОТО) ----- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.88);
+            backdrop-filter: blur(6px);
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal {
+            background: #141414;
+            border: 2px solid #ffcc00;
+            border-radius: 20px;
+            max-width: 520px;
+            width: 100%;
+            padding: 30px 28px;
+            box-shadow: 0 0 80px rgba(255, 204, 0, 0.15);
+            animation: modalIn 0.3s ease;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        @keyframes modalIn {
+            0% {
+                transform: scale(0.9) translateY(30px);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+        .modal .close {
+            position: absolute;
+            top: 10px;
+            right: 18px;
+            font-size: 2rem;
+            color: #ffcc00;
+            cursor: pointer;
+            transition: 0.3s;
+            background: none;
+            border: none;
+            font-family: inherit;
+        }
+        .modal .close:hover {
+            transform: rotate(90deg);
+            color: #ff6600;
+        }
+        .modal img {
+            width: 100%;
+            max-width: 320px;
+            height: auto;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            border-radius: 14px;
+            margin: 0 auto 16px;
+            display: block;
+            border: 2px solid rgba(255, 204, 0, 0.15);
+            background: #1a1a1a;
+        }
+        .modal .modal-title {
+            font-size: 2rem;
+            color: #ffcc00;
+            text-shadow: 0 0 30px #ffcc00;
+            text-align: center;
+            margin-bottom: 4px;
+        }
+        .modal .modal-price {
+            font-size: 1.8rem;
+            color: #ff6600;
+            text-shadow: 0 0 20px #ff6600;
+            text-align: center;
+            margin-bottom: 14px;
+        }
+        .modal .modal-desc {
+            font-size: 1rem;
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .modal .modal-ingredients {
+            background: rgba(255, 204, 0, 0.05);
+            padding: 12px 16px;
+            border-radius: 10px;
+            border-left: 4px solid #ffcc00;
+            margin-bottom: 18px;
+            font-size: 0.95rem;
+            color: #bbb;
+        }
+        .modal .modal-ingredients strong {
+            color: #ffcc00;
+        }
+        .modal .btn-order {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: #ffcc00;
+            color: #0b0b0b;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: inherit;
+        }
+        .modal .btn-order:hover {
+            background: #ffdd44;
+            box-shadow: 0 0 50px #ffcc00;
+            transform: scale(1.02);
+        }
+
+        /* ----- ФОРМА ЗАКАЗА ----- */
+        .form-group {
+            margin-bottom: 22px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: #ccc;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            max-width: 520px;
+            padding: 14px 18px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid rgba(255, 204, 0, 0.2);
+            border-radius: 8px;
+            color: #e0e0e0;
+            font-size: 1rem;
+            transition: 0.3s;
+            font-family: inherit;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #ffcc00;
+            box-shadow: 0 0 40px rgba(255, 204, 0, 0.1);
+            outline: none;
+        }
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+        .form-group select option {
+            background: #1a1a1a;
+            color: #e0e0e0;
+        }
+        .submit-btn {
+            padding: 16px 48px;
+            background: #ffcc00;
+            color: #0b0b0b;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: inherit;
+            box-shadow: 0 0 30px rgba(255, 204, 0, 0.3);
+        }
+        .submit-btn:hover {
+            box-shadow: 0 0 60px #ffcc00;
+            transform: scale(1.03);
+            background: #ffdd44;
+        }
+
+        /* ----- ПОДВАЛ ----- */
+        footer {
+            margin-top: 50px;
+            padding: 20px 0;
+            border-top: 2px solid rgba(255, 204, 0, 0.1);
+            text-align: center;
+            font-size: 0.85rem;
+            color: #666;
+        }
+        footer span {
+            color: #ffcc00;
+        }
+
+        /* ----- АДАПТИВ ----- */
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+            }
+            .logo {
+                font-size: 1.8rem;
+                text-align: center;
+            }
+            .header-right {
+                justify-content: center;
+            }
+            nav {
+                justify-content: center;
+                gap: 10px;
+            }
+            nav a {
+                font-size: 0.8rem;
+                padding: 5px 10px;
+            }
+            .phone-link {
+                font-size: 0.9rem;
+                padding: 4px 12px;
+            }
+            #loader .glitch {
+                font-size: 2.4rem;
+            }
+            .page h2 {
+                font-size: 1.8rem;
+            }
+            .cards {
+                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+                gap: 16px;
+            }
+            .card .sticker {
+                font-size: 2.2rem;
+            }
+            .card .title {
+                font-size: 0.95rem;
+            }
+            .modal {
+                padding: 20px 16px;
+            }
+            .modal .modal-title {
+                font-size: 1.5rem;
+            }
+            .food-item {
+                font-size: 1.8rem !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ЛЕТАЮЩАЯ ЕДА -->
+    <div id="food-bg">
+        <div class="food-item">🌭</div>
+        <div class="food-item">🍔</div>
+        <div class="food-item">🍦</div>
+        <div class="food-item">🌮</div>
+        <div class="food-item">🍕</div>
+        <div class="food-item">🧁</div>
+        <div class="food-item">🥤</div>
+        <div class="food-item">🍟</div>
+    </div>
+
+    <!-- ЗАСТАВКА -->
+    <div id="loader">
+        <div class="glitch">PANDAFOOD</div>
+        <div class="sub">Salomaaaaaat...</div>
+        <div class="progress"><div class="progress-bar"></div></div>
+    </div>
+
+    <!-- ОСНОВНОЙ САЙТ -->
+    <div class="main-content" id="main">
+        <div class="container">
+            <header>
+                <div class="logo">PANDA<span>FOOD</span></div>
+                <div class="header-right">
+                    <a href="tel:+998952602377" class="phone-link">📞 +998 95 260 23 77</a>
+                    <nav id="nav">
+                        <a data-page="news" class="active">Новости</a>
+                        <a data-page="menu">Меню</a>
+                        <a data-page="order">Заказать</a>
+                        <a data-page="team">В команду</a>
+                    </nav>
+                </div>
+            </header>
+
+            <!-- НОВОСТИ -->
+            <div id="news" class="page active">
+                <h2>🔥 Новости</h2>
+                <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));">
+                    <div class="card" style="cursor:default;align-items:flex-start;text-align:left;">
+                        <div class="title">🌭 Хот-дог «Неон»</div>
+                        <div style="color:#aaa;font-size:0.9rem;margin:4px 0;">07.08.2026</div>
+                        <p style="color:#bbb;font-size:0.95rem;">Светящийся соус, двойная сосиска и хрустящий бекон. Только сегодня!</p>
+                    </div>
+                    <div class="card" style="cursor:default;align-items:flex-start;text-align:left;">
+                        <div class="title">🍦 Мороженое «Панда-гляссе»</div>
+                        <div style="color:#aaa;font-size:0.9rem;margin:4px 0;">06.08.2026</div>
+                        <p style="color:#bbb;font-size:0.95rem;">Ваниль с шоколадной крошкой и карамелью — тает во рту.</p>
+                    </div>
+                    <div class="card" style="cursor:default;align-items:flex-start;text-align:left;">
+                        <div class="title">🚀 Доставка за 15 минут</div>
+                        <div style="color:#aaa;font-size:0.9rem;margin:4px 0;">05.08.2026</div>
+                        <p style="color:#bbb;font-size:0.95rem;">При заказе от 2500 сум — гарантия скорости или скидка 20%.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- МЕНЮ (КАТЕГОРИИ + КАРТОЧКИ С ФОТО В МОДАЛКЕ) -->
+            <div id="menu" class="page">
+                <h2>🍔 Наше меню</h2>
+
+                <!-- ===== КАТЕГОРИЯ 1: ХОТ-ДОГИ ===== -->
+                <div class="category-section">
+                    <div class="category-title"><span>🌭</span> Хот-доги</div>
+                    <div class="cards">
+                        <div class="card" data-image="hotdog1.png" data-title="Хот-дог «Классика»" data-price="14 000 сум" data-desc="Классический хот-дог с сочной сосиской, горчицей, кетчупом и хрустящим луком." data-ingredients="сосиска, горчица, кетчуп, лук хрустящий, булочка">
+                            <div class="sticker">🌭</div>
+                            <div class="title">Sobir Togoni sasiskasi «Классика»</div>
+                            <div class="price">14 000 сум</div>
+                        </div>
+                        <div class="card" data-image="hotdog2.png" data-title="Хот-дог «Сырный»" data-price="17 000 сум" data-desc="Сосиска с сырным соусом, беконом и карамелизированным луком." data-ingredients="сосиска, сырный соус, бекон, карамелизированный лук, булочка">
+                            <div class="sticker">🌭</div>
+                            <div class="title">Хот-дог «Сырный»</div>
+                            <div class="price">17 000 сум</div>
+                        </div>
+                        <div class="card" data-image="hotdog3.png" data-title="Хот-дог «Острый»" data-price="16 000 сум" data-desc="Сосиска с острым соусом, перцем халапеньо и сыром." data-ingredients="сосиска, острый соус, халапеньо, сыр чеддер, булочка">
+                            <div class="sticker">🌭</div>
+                            <div class="title">Хот-дог «Острый»</div>
+                            <div class="price">16 000 сум</div>
+                        </div>
+                        <div class="card" data-image="hotdog4.png" data-title="Хот-дог «BBQ»" data-price="18 000 сум" data-desc="Сосиска с соусом BBQ, беконом, сыром и жареным луком." data-ingredients="сосиска, соус BBQ, бекон, сыр, жареный лук, булочка">
+                            <div class="sticker">🌭</div>
+                            <div class="title">Хот-дог «BBQ»</div>
+                            <div class="price">18 000 сум</div>
+                        </div>
+                        <div class="card" data-image="hotdog5.png" data-title="Хот-дог «Двойной»" data-price="21 000 сум" data-desc="Две сосиски, двойной сыр, соус и хрустящий бекон." data-ingredients="2 сосиски, сыр моцарелла, бекон, соус, булочка">
+                            <div class="sticker">🌭</div>
+                            <div class="title">Хот-дог «Двойной»</div>
+                            <div class="price">21 000 сум</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== КАТЕГОРИЯ 2: БУРГЕРЫ ===== -->
+                <div class="category-section">
+                    <div class="category-title"><span>🍔</span> Бургеры</div>
+                    <div class="cards">
+                        <div class="card" data-image="burger1.png" data-title="Бургер «Двойной»" data-price="22 000 сум" data-desc="Два сочных бифштекса, расплавленный сыр чеддер, свежие овощи и фирменный соус." data-ingredients="говядина, сыр чеддер, салат, помидор, лук, соус BBQ, булочка с кунжутом">
+                            <div class="sticker">🍔</div>
+                            <div class="title">Бургер «Двойной»</div>
+                            <div class="price">22 000 сум</div>
+                        </div>
+                        <div class="card" data-image="burger2.png" data-title="Бургер «Чиззи»" data-price="18 000 сум" data-desc="Нежный куриный бифштекс с сыром моцарелла, карамелизированным луком и соусом цезарь." data-ingredients="курица, моцарелла, карамелизированный лук, соус цезарь, булочка, салат">
+                            <div class="sticker">🍔</div>
+                            <div class="title">Бургер «Чиззи»</div>
+                            <div class="price">18 000 сум</div>
+                        </div>
+                        <div class="card" data-image="burger3.png" data-title="Бургер «Острый»" data-price="19 000 сум" data-desc="Бифштекс с перцем халапеньо, острым соусом, сыром и свежими овощами." data-ingredients="говядина, халапеньо, острый соус, сыр чеддер, салат, булочка">
+                            <div class="sticker">🍔</div>
+                            <div class="title">Бургер «Острый»</div>
+                            <div class="price">19 000 сум</div>
+                        </div>
+                        <div class="card" data-image="burger4.png" data-title="Бургер «BBQ»" data-price="20 000 сум" data-desc="Бифштекс с соусом BBQ, беконом, сыром и колечками лука." data-ingredients="говядина, соус BBQ, бекон, сыр, лук, булочка">
+                            <div class="sticker">🍔</div>
+                            <div class="title">Бургер «BBQ»</div>
+                            <div class="price">20 000 сум</div>
+                        </div>
+                        <div class="card" data-image="burger5.png" data-title="Бургер «Вегетарианский»" data-price="16 000 сум" data-desc="Котлета из овощей, авокадо, свежие овощи и соус песто." data-ingredients="овощная котлета, авокадо, помидор, салат, соус песто, булочка">
+                            <div class="sticker">🍔</div>
+                            <div class="title">Бургер «Вегетарианский»</div>
+                            <div class="price">16 000 сум</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== КАТЕГОРИЯ 3: МОРОЖЕНОЕ ===== -->
+                <div class="category-section">
+                    <div class="category-title"><span>🍦</span> Мороженое</div>
+                    <div class="cards">
+                        <div class="card" data-image="ice1.png" data-title="Мороженое «Панда»" data-price="11 000 сум" data-desc="Ванильное мороженое с шоколадной крошкой, орехами пекан и карамельным сиропом." data-ingredients="ванильное мороженое, шоколадная крошка, пекан, карамельный сироп">
+                            <div class="sticker">🍦</div>
+                            <div class="title">Мороженое «Панда»</div>
+                            <div class="price">11 000 сум</div>
+                        </div>
+                        <div class="card" data-image="ice2.png" data-title="Мороженое «Шоколадное»" data-price="12 000 сум" data-desc="Насыщенное шоколадное мороженое с кусочками шоколада и орехами." data-ingredients="шоколадное мороженое, кусочки шоколада, грецкий орех">
+                            <div class="sticker">🍦</div>
+                            <div class="title">Мороженое «Шоколадное»</div>
+                            <div class="price">12 000 сум</div>
+                        </div>
+                        <div class="card" data-image="ice3.png" data-title="Мороженое «Клубничное»" data-price="11 000 сум" data-desc="Клубничное мороженое с кусочками свежей клубники." data-ingredients="клубничное мороженое, свежая клубника">
+                            <div class="sticker">🍦</div>
+                            <div class="title">Мороженое «Клубничное»</div>
+                            <div class="price">11 000 сум</div>
+                        </div>
+                        <div class="card" data-image="ice4.png" data-title="Мороженое «Фисташка»" data-price="13 000 сум" data-desc="Фисташковое мороженое с ореховой крошкой." data-ingredients="фисташковое мороженое, фисташковая крошка, миндаль">
+                            <div class="sticker">🍦</div>
+                            <div class="title">Мороженое «Фисташка»</div>
+                            <div class="price">13 000 сум</div>
+                        </div>
+                        <div class="card" data-image="ice5.png" data-title="Мороженое «Карамель»" data-price="12 000 сум" data-desc="Ванильное мороженое с карамельным сиропом и печеньем." data-ingredients="ванильное мороженое, карамельный сироп, печенье">
+                            <div class="sticker">🍦</div>
+                            <div class="title">Мороженое «Карамель»</div>
+                            <div class="price">12 000 сум</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== КАТЕГОРИЯ 4: НАПИТКИ ===== -->
+                <div class="category-section">
+                    <div class="category-title"><span>🥤</span> Напитки</div>
+                    <div class="cards">
+                        <div class="card" data-image="drink1.png" data-title="Кола" data-price="5 000 сум" data-desc="Классическая газировка." data-ingredients="вода, сахар, красители">
+                            <div class="sticker">🥤</div>
+                            <div class="title">Кола</div>
+                            <div class="price">1.500.000.000 сум</div>
+                        </div>
+                        <div class="card" data-image="drink2.png" data-title="Лимонад" data-price="6 000 сум" data-desc="Освежающий лимонад с мятой." data-ingredients="вода, лимон, мята, сахар">
+                            <div class="sticker">🥤</div>
+                            <div class="title">Лимонад</div>
+                            <div class="price">6 000 сум</div>
+                        </div>
+                        <div class="card" data-image="drink3.png" data-title="Апельсиновый сок" data-price="7 000 сум" data-desc="Свежевыжатый апельсиновый сок." data-ingredients="апельсин">
+                            <div class="sticker">🥤</div>
+                            <div class="title">Апельсиновый сок</div>
+                            <div class="price">7 000 сум</div>
+                        </div>
+                        <div class="card" data-image="drink4.png" data-title="Молочный коктейль" data-price="9 000 сум" data-desc="Ванильный молочный коктейль с сиропом." data-ingredients="молоко, ваниль, сироп">
+                            <div class="sticker">🥤</div>
+                            <div class="title">Молочный коктейль</div>
+                            <div class="price">9 000 сум</div>
+                        </div>
+                        <div class="card" data-image="drink5.png" data-title="Чай (зелёный)" data-price="4 000 сум" data-desc="Зелёный чай с жасмином." data-ingredients="зелёный чай, жасмин">
+                            <div class="sticker">🥤</div>
+                            <div class="title">Чай (зелёный)</div>
+                            <div class="price">4 000 сум</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ЗАКАЗАТЬ -->
+            <div id="order" class="page">
+                <h2>📦 Оформить заказ</h2>
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label>👤 Имя</label>
+                        <input type="text" id="orderName" required placeholder="Матвей" />
+                    </div>
+                    <div class="form-group">
+                        <label>📞 Телефон</label>
+                        <input type="tel" id="orderPhone" required placeholder="+998 99 123 45 67" />
+                    </div>
+                    <div class="form-group">
+                        <label>📍 Адрес</label>
+                        <input type="text" id="orderAddress" required placeholder="ул. Мира, 42" />
+                    </div>
+                    <div class="form-group">
+                        <label>🍽️ Выберите блюдо</label>
+                        <select id="orderDish" required>
+                            <option value="">— выберите из списка —</option>
+                            <!-- ХОТ-ДОГИ -->
+                            <option value="Хот-дог Классика">🌭 Хот-дог «Классика»</option>
+                            <option value="Хот-дог Сырный">🌭 Хот-дог «Сырный»</option>
+                            <option value="Хот-дог Острый">🌭 Хот-дог «Острый»</option>
+                            <option value="Хот-дог BBQ">🌭 Хот-дог «BBQ»</option>
+                            <option value="Хот-дог Двойной">🌭 Хот-дог «Двойной»</option>
+                            <!-- БУРГЕРЫ -->
+                            <option value="Бургер Двойной">🍔 Бургер «Двойной»</option>
+                            <option value="Бургер Чиззи">🍔 Бургер «Чиззи»</option>
+                            <option value="Бургер Острый">🍔 Бургер «Острый»</option>
+                            <option value="Бургер BBQ">🍔 Бургер «BBQ»</option>
+                            <option value="Бургер Вегетарианский">🍔 Бургер «Вегетарианский»</option>
+                            <!-- МОРОЖЕНОЕ -->
+                            <option value="Мороженое Панда">🍦 Мороженое «Панда»</option>
+                            <option value="Мороженое Шоколадное">🍦 Мороженое «Шоколадное»</option>
+                            <option value="Мороженое Клубничное">🍦 Мороженое «Клубничное»</option>
+                            <option value="Мороженое Фисташка">🍦 Мороженое «Фисташка»</option>
+                            <option value="Мороженое Карамель">🍦 Мороженое «Карамель»</option>
+                            <!-- НАПИТКИ -->
+                            <option value="Кола">🥤 Кола</option>
+                            <option value="Лимонад">🥤 Лимонад</option>
+                            <option value="Апельсиновый сок">🥤 Апельсиновый сок</option>
+                            <option value="Молочный коктейль">🥤 Молочный коктейль</option>
+                            <option value="Чай зелёный">🥤 Чай (зелёный)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>📝 Комментарий (пожелания)</label>
+                        <textarea id="orderComment" placeholder="Без кетчупа, добавьте сыра, острое и т.д."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">🔥 Отправить заказ</button>
+                </form>
+            </div>
+
+            <!-- В КОМАНДУ -->
+            <div id="team" class="page">
+                <h2>👾 В команду PANDAFOOD</h2>
+                <form id="teamForm">
+                    <div class="form-group">
+                        <label>👤 Имя</label>
+                        <input type="text" id="teamName" required placeholder="Твоё имя" />
+                    </div>
+                    <div class="form-group">
+                        <label>📞 Телефон</label>
+                        <input type="tel" id="teamPhone" required placeholder="+998 99 123 45 67" />
+                    </div>
+                    <div class="form-group">
+                        <label>💬 Почему ты хочешь работать с нами?</label>
+                        <textarea id="teamReason" required placeholder="Расскажи о себе..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">🚀 Отправить заявку</button>
+                </form>
+            </div>
+
+            <footer>
+                <p>PANDA<span>FOOD</span> — неоновая доставка 🐼 | <span>2026</span></p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО С ФОТО -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal">
+            <button class="close" id="modalClose">✕</button>
+            <img id="modalImage" src="" alt="блюдо" />
+            <div class="modal-title" id="modalTitle">Название</div>
+            <div class="modal-price" id="modalPrice">Цена</div>
+            <div class="modal-desc" id="modalDesc">Описание</div>
+            <div class="modal-ingredients" id="modalIngredients"><strong>Состав:</strong> ингредиенты</div>
+            <button class="btn-order" id="modalOrderBtn">🍽️ Заказать</button>
+        </div>
+    </div>
+
+    <script>
+        // -------------------- ЗАСТАВКА --------------------
+        setTimeout(() => {
+            document.getElementById('loader').classList.add('hide');
+            document.getElementById('main').classList.add('active');
+        }, 3800);
+
+        // -------------------- НАВИГАЦИЯ --------------------
+        const navLinks = document.querySelectorAll('nav a');
+        const pages = {
+            news: document.getElementById('news'),
+            menu: document.getElementById('menu'),
+            order: document.getElementById('order'),
+            team: document.getElementById('team')
+        };
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                const pageId = link.dataset.page;
+                navLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                Object.values(pages).forEach(p => p.classList.remove('active'));
+                if (pages[pageId]) pages[pageId].classList.add('active');
+            });
+        });
+
+        // -------------------- МОДАЛКА (ОТКРЫТИЕ КАРТОЧКИ С ФОТО) --------------------
+        const modal = document.getElementById('modal');
+        const modalImage = document.getElementById('modalImage');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalPrice = document.getElementById('modalPrice');
+        const modalDesc = document.getElementById('modalDesc');
+        const modalIngredients = document.getElementById('modalIngredients');
+        const modalOrderBtn = document.getElementById('modalOrderBtn');
+        const modalClose = document.getElementById('modalClose');
+
+        document.querySelectorAll('.card[data-title]').forEach(card => {
+            card.addEventListener('click', () => {
+                const image = card.dataset.image || '';
+                const title = card.dataset.title || 'Блюдо';
+                const price = card.dataset.price || '0 сум';
+                const desc = card.dataset.desc || 'Вкусное блюдо.';
+                const ingredients = card.dataset.ingredients || 'секретный состав';
+
+                modalImage.src = image;
+                modalImage.alt = title;
+                modalImage.onerror = function() {
+                    this.src = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect fill=%22%231a1a1a%22 width=%22300%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23666%22 font-size=%2220%22 font-family=%22monospace%22%3E' + image + '%3C/text%3E%3C/svg%3E';
+                };
+                modalTitle.textContent = title;
+                modalPrice.textContent = price;
+                modalDesc.textContent = desc;
+                modalIngredients.innerHTML = `<strong>Состав:</strong> ${ingredients}`;
+                modalOrderBtn.textContent = `🍽️ Заказать ${title}`;
+                modalOrderBtn.dataset.dish = title;
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        modalClose.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Кнопка "Заказать" в модалке — переключает на вкладку Заказать и подставляет блюдо
+        modalOrderBtn.addEventListener('click', () => {
+            const dish = modalOrderBtn.dataset.dish || '';
+            navLinks.forEach(l => l.classList.remove('active'));
+            document.querySelector('nav a[data-page="order"]').classList.add('active');
+            Object.values(pages).forEach(p => p.classList.remove('active'));
+            document.getElementById('order').classList.add('active');
+
+            const select = document.getElementById('orderDish');
+            for (let opt of select.options) {
+                if (opt.text.includes(dish) || opt.value.includes(dish)) {
+                    select.value = opt.value;
+                    break;
+                }
+            }
+            closeModal();
+            document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // -------------------- ОТПРАВКА В TELEGRAM --------------------
+        // 👇 ВСТАВЬ СВОИ ДАННЫЕ
+        const BOT_TOKEN = '8975105898:AAF2__5oBUf_akCPK4aoIwKtgwGV3spKKzc';
+        const CHAT_ID = '8662933565';
+
+        async function sendToTelegram(formData, type) {
+            if (BOT_TOKEN === 'YOUR_BOT_TOKEN' || CHAT_ID === 'YOUR_CHAT_ID') {
+                alert('⚠️ Настрой Telegram-бота: вставь BOT_TOKEN и CHAT_ID в JS-код.');
+                return false;
+            }
+            const text = `📩 *PANDAFOOD — ${type}*\n\n${formData}`;
+            const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+            try {
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ chat_id: CHAT_ID, text, parse_mode: 'Markdown' })
+                });
+                if (res.ok) {
+                    alert('✅ Отправлено! Мы свяжемся с вами.');
+                    return true;
+                } else {
+                    alert('❌ Ошибка. Попробуйте позже.');
+                    return false;
+                }
+            } catch (e) {
+                alert('❌ Ошибка сети.');
+                return false;
+            }
+        }
+
+        document.getElementById('orderForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('orderName').value.trim();
+            const phone = document.getElementById('orderPhone').value.trim();
+            const address = document.getElementById('orderAddress').value.trim();
+            const dish = document.getElementById('orderDish').value;
+            const comment = document.getElementById('orderComment').value.trim();
+            if (!dish) { alert('Выберите блюдо!'); return; }
+            const data =
+                `👤 Имя: ${name}\n📞 Телефон: ${phone}\n📍 Адрес: ${address}\n🍽️ Блюдо: ${dish}\n📝 Комментарий: ${comment || '—'}`;
+            await sendToTelegram(data, 'ЗАКАЗ');
+            e.target.reset();
+        });
+
+        document.getElementById('teamForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('teamName').value.trim();
+            const phone = document.getElementById('teamPhone').value.trim();
+            const reason = document.getElementById('teamReason').value.trim();
+            const data = `👤 Имя: ${name}\n📞 Телефон: ${phone}\n💬 Почему мы: ${reason}`;
+            await sendToTelegram(data, 'ЗАЯВКА В КОМАНДУ');
+            e.target.reset();
+        });
+
+        console.log('🐼 PANDAFOOD — категории + карточки с фото в модалке!');
+    </script>
+</body>
+</html>
