@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
-    <title>PANDAFOOD — neon yetkazib berish</title>
+    <title>PANDAFOOD — halal yetkazib berish</title>
     <style>
         /* ----- RESET ----- */
         * {
@@ -485,18 +485,18 @@
             transform: scale(0.96);
         }
         .card .sticker {
-            font-size: 2.2rem;
+            font-size: 2.6rem;
             margin-bottom: 4px;
             line-height: 1;
         }
         @media (min-width: 600px) {
             .card .sticker {
-                font-size: 3rem;
+                font-size: 3.4rem;
                 margin-bottom: 6px;
             }
         }
         .card .title {
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             color: #ffcc00;
             font-weight: 700;
             margin-bottom: 2px;
@@ -504,22 +504,22 @@
         }
         @media (min-width: 600px) {
             .card .title {
-                font-size: 1.1rem;
+                font-size: 1rem;
                 margin-bottom: 4px;
             }
         }
         .card .price {
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             color: #ff6600;
             text-shadow: 0 0 20px #ff6600;
         }
         @media (min-width: 600px) {
             .card .price {
-                font-size: 1.2rem;
+                font-size: 1.1rem;
             }
         }
 
-        /* ----- МОДАЛЬНОЕ ОКНО (С ФОТО) ----- */
+        /* ----- МОДАЛЬНОЕ ОКНО (БЕЗ ФОТО, ТОЛЬКО СТИКЕР) ----- */
         .modal-overlay {
             position: fixed;
             top: 0;
@@ -542,7 +542,7 @@
             background: #141414;
             border: 2px solid #ffcc00;
             border-radius: 20px;
-            max-width: 520px;
+            max-width: 480px;
             width: 100%;
             padding: 24px 18px 26px;
             box-shadow: 0 0 80px rgba(255, 204, 0, 0.15);
@@ -591,22 +591,15 @@
             transform: rotate(90deg);
             color: #ff6600;
         }
-        .modal img {
-            width: 100%;
-            max-width: 280px;
-            height: auto;
-            aspect-ratio: 1/1;
-            object-fit: cover;
-            border-radius: 14px;
-            margin: 0 auto 14px;
-            display: block;
-            border: 2px solid rgba(255, 204, 0, 0.15);
-            background: #1a1a1a;
+        .modal .modal-sticker {
+            font-size: 5rem;
+            text-align: center;
+            margin-bottom: 8px;
         }
         @media (min-width: 600px) {
-            .modal img {
-                max-width: 320px;
-                margin-bottom: 16px;
+            .modal .modal-sticker {
+                font-size: 6rem;
+                margin-bottom: 10px;
             }
         }
         .modal .modal-title {
@@ -803,7 +796,7 @@
             transform: scale(0.96);
         }
 
-        /* ----- НОВОСТИ НА ТЕЛЕФОНЕ ----- */
+        /* ----- НОВОСТИ ----- */
         .news-card {
             background: rgba(0, 0, 0, 0.8);
             border: 2px solid rgba(255, 204, 0, 0.12);
@@ -877,9 +870,9 @@
     <div id="food-bg">
         <div class="food-item">🌭</div>
         <div class="food-item">🍔</div>
-        <div class="food-item">🍦</div>
-        <div class="food-item">🌮</div>
-        <div class="food-item">🍕</div>
+        <div class="food-item">🥙</div>
+        <div class="food-item">🫓</div>
+        <div class="food-item">🍖</div>
         <div class="food-item">🧁</div>
         <div class="food-item">🥤</div>
         <div class="food-item">🍟</div>
@@ -888,7 +881,7 @@
     <!-- ЗАСТАВКА -->
     <div id="loader">
         <div class="glitch">PANDAFOOD</div>
-        <div class="sub">Salomaaaaaat...</div>
+        <div class="sub">Salomaaaaat...</div>
         <div class="progress"><div class="progress-bar"></div></div>
     </div>
 
@@ -913,151 +906,195 @@
                 <h2>🔥 Yangiliklar</h2>
                 <div style="display:grid;grid-template-columns:1fr;gap:16px;">
                     <div class="news-card">
-                        <div class="title">🌭 Hot-dog «Neon»</div>
-                        <div class="meta">07.08.2026</div>
-                        <p>Yorqin sous, qo'sh sosiska va xrizantema bekon. Faqat bugun!</p>
+                        <div class="title">🌭 Yangi hot-dog «Kotlet»</div>
+                        <div class="meta">09.08.2026</div>
+                        <p>Endi kotletli hot-dog! 25 000 so'm va 35 000 so'm variantlar.</p>
                     </div>
                     <div class="news-card">
-                        <div class="title">🍦 Muzqaymoq «Panda-glyasse»</div>
-                        <div class="meta">06.08.2026</div>
-                        <p>Vanil, shokolad parchasi va karamel — og'izda eriydi.</p>
+                        <div class="title">🥙 Shaurma chegirmasi</div>
+                        <div class="meta">08.08.2026</div>
+                        <p>Bugun shaurma buyurtma qilsangiz, bepul fri!</p>
                     </div>
                     <div class="news-card">
                         <div class="title">🚀 15 daqiqada yetkazib berish</div>
-                        <div class="meta">05.08.2026</div>
-                        <p>2500 so'mdan buyurtma qilsangiz — tezlik kafolati yoki 20% chegirma.</p>
+                        <div class="meta">07.08.2026</div>
+                        <p>3000 so'mdan buyurtma — tez yetkazib berish kafolati.</p>
                     </div>
                 </div>
             </div>
 
-            <!-- МЕНЮ (КАТЕГОРИИ + КАРТОЧКИ) -->
+            <!-- МЕНЮ (30 ТОВАРОВ) -->
             <div id="menu" class="page">
-                <h2>🍔 Menyu</h2>
+                <h2>🍔 Halal menyu</h2>
 
-                <!-- ===== КАТЕГОРИЯ 1: ХОТ-ДОГИ ===== -->
+                <!-- ===== 1. HOT-DOG (6 шт) ===== -->
                 <div class="category-section">
-                    <div class="category-title"><span>🌭</span> Hot-dog'lar</div>
+                    <div class="category-title"><span>🌭</span> Hot-dog</div>
                     <div class="cards">
-                        <div class="card" data-image="hotdog1.png" data-title="Hot-dog «Klassik»" data-price="14 000 so'm" data-desc="An'anaviy hot-dog: sosiska, xantal, ketchup va qarsildoq piyoz bilan." data-ingredients="sosiska, xantal, ketchup, qarsildoq piyoz, bulochka">
+                        <div class="card" data-sticker="🌭" data-title="Hot-dog 1" data-price="12 000 so'm" data-desc="Klassik hot-dog: bulochka, pomidor, bodring, sosiska, fentuz." data-ingredients="sosiska, bulochka, pomidor, bodring, fentuz sous">
                             <div class="sticker">🌭</div>
-                            <div class="title">Hot-dog «Klassik»</div>
-                            <div class="price">14 000 so'm</div>
+                            <div class="title">Hot-dog 1</div>
+                            <div class="price">12 000 so'm</div>
                         </div>
-                        <div class="card" data-image="hotdog2.png" data-title="Hot-dog «Pishloqli»" data-price="17 000 so'm" data-desc="Pishloqli sous, bekon va karamellangan piyoz bilan." data-ingredients="sosiska, pishloqli sous, bekon, karamellangan piyoz, bulochka">
+                        <div class="card" data-sticker="🌭" data-title="Hot-dog 2" data-price="15 000 so'm" data-desc="Klassik hot-dog, lekin ko'proq sous va sabzavotlar." data-ingredients="sosiska, bulochka, pomidor, bodring, fentuz sous, ko'proq sabzavot">
                             <div class="sticker">🌭</div>
-                            <div class="title">Hot-dog «Pishloqli»</div>
-                            <div class="price">17 000 so'm</div>
+                            <div class="title">Hot-dog 2</div>
+                            <div class="price">15 000 so'm</div>
                         </div>
-                        <div class="card" data-image="hotdog3.png" data-title="Hot-dog «Achchiq»" data-price="16 000 so'm" data-desc="Achchiq sous, jalapeno qalampiri va pishloq bilan." data-ingredients="sosiska, achchiq sous, jalapeno, cheddar pishloqi, bulochka">
+                        <div class="card" data-sticker="🌭" data-title="Hot-dog 3" data-price="18 000 so'm" data-desc="Big sosiska, qolgani klassik." data-ingredients="big sosiska, bulochka, pomidor, bodring, fentuz sous">
                             <div class="sticker">🌭</div>
-                            <div class="title">Hot-dog «Achchiq»</div>
-                            <div class="price">16 000 so'm</div>
-                        </div>
-                        <div class="card" data-image="hotdog4.png" data-title="Hot-dog «BBQ»" data-price="18 000 so'm" data-desc="BBQ sous, bekon, pishloq va qovurilgan piyoz bilan." data-ingredients="sosiska, BBQ sous, bekon, pishloq, qovurilgan piyoz, bulochka">
-                            <div class="sticker">🌭</div>
-                            <div class="title">Hot-dog «BBQ»</div>
+                            <div class="title">Hot-dog 3</div>
                             <div class="price">18 000 so'm</div>
                         </div>
-                        <div class="card" data-image="hotdog5.png" data-title="Hot-dog «Qo'sh»" data-price="21 000 so'm" data-desc="Ikkita sosiska, qo'sh pishloq, sous va qarsildoq bekon." data-ingredients="2 sosiska, mozzarella pishloqi, bekon, sous, bulochka">
+                        <div class="card" data-sticker="🌭" data-title="Hot-dog 4" data-price="20 000 so'm" data-desc="Big 2x — ikkita big sosiska." data-ingredients="2 big sosiska, bulochka, pomidor, bodring, fentuz sous">
                             <div class="sticker">🌭</div>
-                            <div class="title">Hot-dog «Qo'sh»</div>
-                            <div class="price">21 000 so'm</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ===== КАТЕГОРИЯ 2: БУРГЕРЫ ===== -->
-                <div class="category-section">
-                    <div class="category-title"><span>🍔</span> Burgerlar</div>
-                    <div class="cards">
-                        <div class="card" data-image="burger1.png" data-title="Burger «Qo'sh»" data-price="22 000 so'm" data-desc="Ikki suvli bifteks, eritilgan cheddar pishloqi, yangi sabzavotlar va maxsus sous." data-ingredients="mol go'shti, cheddar pishloqi, salat, pomidor, piyoz, BBQ sous, kunjutli bulochka">
-                            <div class="sticker">🍔</div>
-                            <div class="title">Burger «Qo'sh»</div>
-                            <div class="price">22 000 so'm</div>
-                        </div>
-                        <div class="card" data-image="burger2.png" data-title="Burger «Chizzi»" data-price="18 000 so'm" data-desc="Yumshoq tovuq biftek, mozzarella pishloqi, karamellangan piyoz va cezar sous." data-ingredients="tovuq, mozzarella, karamellangan piyoz, cezar sous, bulochka, salat">
-                            <div class="sticker">🍔</div>
-                            <div class="title">Burger «Chizzi»</div>
-                            <div class="price">18 000 so'm</div>
-                        </div>
-                        <div class="card" data-image="burger3.png" data-title="Burger «Achchiq»" data-price="19 000 so'm" data-desc="Jalapeno qalampiri, achchiq sous, pishloq va yangi sabzavotlar bilan." data-ingredients="mol go'shti, jalapeno, achchiq sous, cheddar pishloqi, salat, bulochka">
-                            <div class="sticker">🍔</div>
-                            <div class="title">Burger «Achchiq»</div>
-                            <div class="price">19 000 so'm</div>
-                        </div>
-                        <div class="card" data-image="burger4.png" data-title="Burger «BBQ»" data-price="20 000 so'm" data-desc="BBQ sous, bekon, pishloq va piyoz halqalari bilan." data-ingredients="mol go'shti, BBQ sous, bekon, pishloq, piyoz, bulochka">
-                            <div class="sticker">🍔</div>
-                            <div class="title">Burger «BBQ»</div>
+                            <div class="title">Hot-dog 4</div>
                             <div class="price">20 000 so'm</div>
                         </div>
-                        <div class="card" data-image="burger5.png" data-title="Burger «Vegetarian»" data-price="16 000 so'm" data-desc="Sabzavotli kotlet, avokado, yangi sabzavotlar va pesto sous." data-ingredients="sabzavotli kotlet, avokado, pomidor, salat, pesto sous, bulochka">
+                        <div class="card" data-sticker="🌭" data-title="Hot-dog Kotlet" data-price="25 000 so'm" data-desc="Kotletli hot-dog." data-ingredients="kotlet, bulochka, pomidor, bodring, sous">
+                            <div class="sticker">🌭</div>
+                            <div class="title">Hot-dog Kotlet</div>
+                            <div class="price">25 000 so'm</div>
+                        </div>
+                        <div class="card" data-sticker="🌭" data-title="Hot-dog Big Kotlet" data-price="35 000 so'm" data-desc="Katta kotletli hot-dog." data-ingredients="katta kotlet, bulochka, pomidor, bodring, sous">
+                            <div class="sticker">🌭</div>
+                            <div class="title">Hot-dog Big Kotlet</div>
+                            <div class="price">35 000 so'm</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== 2. SHAURMA (3 шт) ===== -->
+                <div class="category-section">
+                    <div class="category-title"><span>🥙</span> Shaurma</div>
+                    <div class="cards">
+                        <div class="card" data-sticker="🥙" data-title="Shaurma 1" data-price="25 000 so'm" data-desc="Klassik shaurma." data-ingredients="go'sht, lavash, sabzavotlar, sous">
+                            <div class="sticker">🥙</div>
+                            <div class="title">Shaurma 1</div>
+                            <div class="price">25 000 so'm</div>
+                        </div>
+                        <div class="card" data-sticker="🥙" data-title="Shaurma 2" data-price="30 000 so'm" data-desc="Katta shaurma." data-ingredients="ko'proq go'sht, lavash, sabzavotlar, sous">
+                            <div class="sticker">🥙</div>
+                            <div class="title">Shaurma 2</div>
+                            <div class="price">30 000 so'm</div>
+                        </div>
+                        <div class="card" data-sticker="🥙" data-title="Shaurma 3" data-price="35 000 so'm" data-desc="Katta shaurma qo'sh go'sht bilan." data-ingredients="qo'sh go'sht, lavash, sabzavotlar, sous">
+                            <div class="sticker">🥙</div>
+                            <div class="title">Shaurma 3</div>
+                            <div class="price">35 000 so'm</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== 3. QAZILI HOT-DOG (3 шт) ===== -->
+                <div class="category-section">
+                    <div class="category-title"><span>🍖</span> Qazili hot-dog</div>
+                    <div class="cards">
+                        <div class="card" data-sticker="🍖" data-title="Qazili 1" data-price="25 000 so'm" data-desc="Qazili go'shtli hot-dog." data-ingredients="qazili go'sht, sosiska, bulochka, sous">
+                            <div class="sticker">🍖</div>
+                            <div class="title">Qazili 1</div>
+                            <div class="price">25 000 so'm</div>
+                        </div>
+                        <div class="card" data-sticker="🍖" data-title="Qazili 2" data-price="30 000 so'm" data-desc="Katta qazili hot-dog." data-ingredients="qazili go'sht, sosiska, bulochka, sous, ko'proq sabzavot">
+                            <div class="sticker">🍖</div>
+                            <div class="title">Qazili 2</div>
+                            <div class="price">30 000 so'm</div>
+                        </div>
+                        <div class="card" data-sticker="🍖" data-title="Qazili 3" data-price="35 000 so'm" data-desc="Katta qazili hot-dog qo'sh go'sht bilan." data-ingredients="qazili go'sht, sosiska, bulochka, sous, qo'sh go'sht">
+                            <div class="sticker">🍖</div>
+                            <div class="title">Qazili 3</div>
+                            <div class="price">35 000 so'm</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== 4. LAVASH (7 шт) ===== -->
+                <div class="category-section">
+                    <div class="category-title"><span>🫓</span> Lavash</div>
+                    <div class="cards">
+                        <div class="card" data-sticker="🫓" data-title="Lavash 1" data-price="25 000 so'm" data-desc="Klassik lavash." data-ingredients="go'sht, lavash, sabzavotlar, sous">
+                            <div class="sticker">🫓</div>
+                            <div class="title">Lavash 1</div>
+                            <div class="price">25 000 so'm</div>
+                        </div>
+                        <div class="card" data-sticker="🫓" data-title="Lavash 2" data-price="30 000 so'm" data-desc="Katta lavash." data-ingredients="go'sht, lavash, sabzavotlar, sous">
+                            <div class="sticker">🫓</div>
+                            <div class="title">Lavash 2</div>
+                            <div class="price">30 000 so'm</div>
+                        </div>
+                        <div class="card" data-sticker="🫓" data-title="Lavash 3" data-price="35 000 so'm" data-desc="Katta lavash qo'sh go'sht bilan." data-ingredients="go'sht, lavash, sabzavotlar, sous, qo'sh go'sht">
+                            <div class="sticker">🫓</div>
+                            <div class="title">Lavash 3</div>
+                            <div class="price">35 000 so'm</div>
+                        </div>
+                        <div class="card" data-sticker="🫓" data-title="Lavash sirli 1" data-price="30 000 so'm" data-desc="Sirli lavash." data-ingredients="go'sht, pishloq, lavash, sabzavotlar, sous">
+                            <div class="sticker">🫓</div>
+                            <div class="title">Lavash sirli 1</div>
+                            <div class="price">30 000 so'm</div>
+                        </div>
+                        <div class="card" data-sticker="🫓" data-title="Lavash sirli 2" data-price="35 000 so'm" data-desc="Katta sirli lavash." data-ingredients="go'sht, pishloq, lavash, sabzavotlar, sous">
+                            <div class="sticker">🫓</div>
+                            <div class="title">Lavash sirli 2</div>
+                            <div class="price">35 000 so'm</div>
+                        </div>
+                        <div class="card" data-sticker="🫓" data-title="Lavash tandir 1" data-price="35 000 so'm" data-desc="Tandir lavash." data-ingredients="go'sht, lavash, tandir sous, sabzavotlar">
+                            <div class="sticker">🫓</div>
+                            <div class="title">Lavash tandir 1</div>
+                            <div class="price">35 000 so'm</div>
+                        </div>
+                        <div class="card" data-sticker="🫓" data-title="Lavash tandir 2" data-price="40 000 so'm" data-desc="Katta tandir lavash." data-ingredients="go'sht, lavash, tandir sous, sabzavotlar, qo'sh go'sht">
+                            <div class="sticker">🫓</div>
+                            <div class="title">Lavash tandir 2</div>
+                            <div class="price">40 000 so'm</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== 5. GAMBURGER (5 шт) ===== -->
+                <div class="category-section">
+                    <div class="category-title"><span>🍔</span> Gamburger</div>
+                    <div class="cards">
+                        <div class="card" data-sticker="🍔" data-title="UFO BURGER" data-price="32 000 so'm" data-desc="UFO burger." data-ingredients="kotlet, bulochka, sabzavotlar, maxsus sous">
                             <div class="sticker">🍔</div>
-                            <div class="title">Burger «Vegetarian»</div>
-                            <div class="price">16 000 so'm</div>
+                            <div class="title">UFO BURGER</div>
+                            <div class="price">32 000 so'm</div>
+                        </div>
+                        <div class="card" data-sticker="🍔" data-title="GAMBURGER 1" data-price="30 000 so'm" data-desc="Klassik gamburger." data-ingredients="kotlet, bulochka, sabzavotlar, sous">
+                            <div class="sticker">🍔</div>
+                            <div class="title">GAMBURGER 1</div>
+                            <div class="price">30 000 so'm</div>
+                        </div>
+                        <div class="card" data-sticker="🍔" data-title="GAMBURGER 2" data-price="35 000 so'm" data-desc="Katta gamburger." data-ingredients="katta kotlet, bulochka, sabzavotlar, sous">
+                            <div class="sticker">🍔</div>
+                            <div class="title">GAMBURGER 2</div>
+                            <div class="price">35 000 so'm</div>
+                        </div>
+                        <div class="card" data-sticker="🍔" data-title="CHIZBURGER" data-price="38 000 so'm" data-desc="Pishloqli gamburger." data-ingredients="kotlet, pishloq, bulochka, sabzavotlar, sous">
+                            <div class="sticker">🍔</div>
+                            <div class="title">CHIZBURGER</div>
+                            <div class="price">38 000 so'm</div>
+                        </div>
+                        <div class="card" data-sticker="🍔" data-title="DUBL CHIZBURGER" data-price="42 000 so'm" data-desc="Ikkita pishloqli gamburger." data-ingredients="2 kotlet, 2 pishloq, bulochka, sabzavotlar, sous">
+                            <div class="sticker">🍔</div>
+                            <div class="title">DUBL CHIZBURGER</div>
+                            <div class="price">42 000 so'm</div>
                         </div>
                     </div>
                 </div>
 
-                <!-- ===== КАТЕГОРИЯ 3: МОРОЖЕНОЕ ===== -->
+                <!-- ===== 6. FRI (2 шт) ===== -->
                 <div class="category-section">
-                    <div class="category-title"><span>🍦</span> Muzqaymoq</div>
+                    <div class="category-title"><span>🍟</span> Fri</div>
                     <div class="cards">
-                        <div class="card" data-image="ice1.png" data-title="Muzqaymoq «Panda»" data-price="11 000 so'm" data-desc="Vanilli muzqaymoq, shokolad parchasi, pekan yong'og'i va karamel siropi bilan." data-ingredients="vanilli muzqaymoq, shokolad parchasi, pekan, karamel siropi">
-                            <div class="sticker">🍦</div>
-                            <div class="title">Muzqaymoq «Panda»</div>
-                            <div class="price">11 000 so'm</div>
+                        <div class="card" data-sticker="🍟" data-title="Fri 1" data-price="0 so'm" data-desc="Kichik fri." data-ingredients="kartoshka, sous">
+                            <div class="sticker">🍟</div>
+                            <div class="title">Fri 1</div>
+                            <div class="price">0 so'm</div>
                         </div>
-                        <div class="card" data-image="ice2.png" data-title="Muzqaymoq «Shokoladli»" data-price="12 000 so'm" data-desc="To'yingan shokoladli muzqaymoq, shokolad bo'laklari va yong'oq bilan." data-ingredients="shokoladli muzqaymoq, shokolad bo'laklari, yong'oq">
-                            <div class="sticker">🍦</div>
-                            <div class="title">Muzqaymoq «Shokoladli»</div>
-                            <div class="price">12 000 so'm</div>
-                        </div>
-                        <div class="card" data-image="ice3.png" data-title="Muzqaymoq «Qulupnayli»" data-price="11 000 so'm" data-desc="Qulupnayli muzqaymoq, yangi qulupnay bo'laklari bilan." data-ingredients="qulupnayli muzqaymoq, yangi qulupnay">
-                            <div class="sticker">🍦</div>
-                            <div class="title">Muzqaymoq «Qulupnayli»</div>
-                            <div class="price">11 000 so'm</div>
-                        </div>
-                        <div class="card" data-image="ice4.png" data-title="Muzqaymoq «Pista»" data-price="13 000 so'm" data-desc="Pistali muzqaymoq yong'oq bo'laklari bilan." data-ingredients="pistali muzqaymoq, pista bo'laklari, bodom">
-                            <div class="sticker">🍦</div>
-                            <div class="title">Muzqaymoq «Pista»</div>
-                            <div class="price">13 000 so'm</div>
-                        </div>
-                        <div class="card" data-image="ice5.png" data-title="Muzqaymoq «Karamel»" data-price="12 000 so'm" data-desc="Vanilli muzqaymoq, karamel siropi va pechene bilan." data-ingredients="vanilli muzqaymoq, karamel siropi, pechene">
-                            <div class="sticker">🍦</div>
-                            <div class="title">Muzqaymoq «Karamel»</div>
-                            <div class="price">12 000 so'm</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ===== КАТЕГОРИЯ 4: НАПИТКИ ===== -->
-                <div class="category-section">
-                    <div class="category-title"><span>🥤</span> Ichimliklar</div>
-                    <div class="cards">
-                        <div class="card" data-image="drink1.png" data-title="Kola" data-price="5 000 so'm" data-desc="Klassik gazlangan ichimlik." data-ingredients="suv, shakar, bo'yoqlar">
-                            <div class="sticker">🥤</div>
-                            <div class="title">Kola</div>
-                            <div class="price">5 000 so'm</div>
-                        </div>
-                        <div class="card" data-image="drink2.png" data-title="Limonad" data-price="6 000 so'm" data-desc="Yalpizli tetiklantiruvchi limonad." data-ingredients="suv, limon, yalpiz, shakar">
-                            <div class="sticker">🥤</div>
-                            <div class="title">Limonad</div>
-                            <div class="price">6 000 so'm</div>
-                        </div>
-                        <div class="card" data-image="drink3.png" data-title="Apelsin sharbati" data-price="7 000 so'm" data-desc="Yangi siqilgan apelsin sharbati." data-ingredients="apelsin">
-                            <div class="sticker">🥤</div>
-                            <div class="title">Apelsin sharbati</div>
-                            <div class="price">7 000 so'm</div>
-                        </div>
-                        <div class="card" data-image="drink4.png" data-title="Sutli kokteyl" data-price="9 000 so'm" data-desc="Vanilli sutli kokteyl sirop bilan." data-ingredients="sut, vanil, sirop">
-                            <div class="sticker">🥤</div>
-                            <div class="title">Sutli kokteyl</div>
-                            <div class="price">9 000 so'm</div>
-                        </div>
-                        <div class="card" data-image="drink5.png" data-title="Choy (yashil)" data-price="4 000 so'm" data-desc="Yaseminli yashil choy." data-ingredients="yashil choy, yasemin">
-                            <div class="sticker">🥤</div>
-                            <div class="title">Choy (yashil)</div>
-                            <div class="price">4 000 so'm</div>
+                        <div class="card" data-sticker="🍟" data-title="Fri 2" data-price="0 so'm" data-desc="Katta fri." data-ingredients="kartoshka, sous">
+                            <div class="sticker">🍟</div>
+                            <div class="title">Fri 2</div>
+                            <div class="price">0 so'm</div>
                         </div>
                     </div>
                 </div>
@@ -1083,30 +1120,32 @@
                         <label>🍽️ Taomni tanlang</label>
                         <select id="orderDish" required>
                             <option value="">— ro'yxatdan tanlang —</option>
-                            <!-- ХОТ-ДОГИ -->
-                            <option value="Hot-dog Klassik">🌭 Hot-dog «Klassik»</option>
-                            <option value="Hot-dog Pishloqli">🌭 Hot-dog «Pishloqli»</option>
-                            <option value="Hot-dog Achchiq">🌭 Hot-dog «Achchiq»</option>
-                            <option value="Hot-dog BBQ">🌭 Hot-dog «BBQ»</option>
-                            <option value="Hot-dog Qo'sh">🌭 Hot-dog «Qo'sh»</option>
-                            <!-- БУРГЕРЫ -->
-                            <option value="Burger Qo'sh">🍔 Burger «Qo'sh»</option>
-                            <option value="Burger Chizzi">🍔 Burger «Chizzi»</option>
-                            <option value="Burger Achchiq">🍔 Burger «Achchiq»</option>
-                            <option value="Burger BBQ">🍔 Burger «BBQ»</option>
-                            <option value="Burger Vegetarian">🍔 Burger «Vegetarian»</option>
-                            <!-- МОРОЖЕНОЕ -->
-                            <option value="Muzqaymoq Panda">🍦 Muzqaymoq «Panda»</option>
-                            <option value="Muzqaymoq Shokoladli">🍦 Muzqaymoq «Shokoladli»</option>
-                            <option value="Muzqaymoq Qulupnayli">🍦 Muzqaymoq «Qulupnayli»</option>
-                            <option value="Muzqaymoq Pista">🍦 Muzqaymoq «Pista»</option>
-                            <option value="Muzqaymoq Karamel">🍦 Muzqaymoq «Karamel»</option>
-                            <!-- НАПИТКИ -->
-                            <option value="Kola">🥤 Kola</option>
-                            <option value="Limonad">🥤 Limonad</option>
-                            <option value="Apelsin sharbati">🥤 Apelsin sharbati</option>
-                            <option value="Sutli kokteyl">🥤 Sutli kokteyl</option>
-                            <option value="Yashil choy">🥤 Yashil choy</option>
+                            <option value="Hot-dog 1">🌭 Hot-dog 1</option>
+                            <option value="Hot-dog 2">🌭 Hot-dog 2</option>
+                            <option value="Hot-dog 3">🌭 Hot-dog 3</option>
+                            <option value="Hot-dog 4">🌭 Hot-dog 4</option>
+                            <option value="Hot-dog Kotlet">🌭 Hot-dog Kotlet</option>
+                            <option value="Hot-dog Big Kotlet">🌭 Hot-dog Big Kotlet</option>
+                            <option value="Shaurma 1">🥙 Shaurma 1</option>
+                            <option value="Shaurma 2">🥙 Shaurma 2</option>
+                            <option value="Shaurma 3">🥙 Shaurma 3</option>
+                            <option value="Qazili 1">🍖 Qazili 1</option>
+                            <option value="Qazili 2">🍖 Qazili 2</option>
+                            <option value="Qazili 3">🍖 Qazili 3</option>
+                            <option value="Lavash 1">🫓 Lavash 1</option>
+                            <option value="Lavash 2">🫓 Lavash 2</option>
+                            <option value="Lavash 3">🫓 Lavash 3</option>
+                            <option value="Lavash sirli 1">🫓 Lavash sirli 1</option>
+                            <option value="Lavash sirli 2">🫓 Lavash sirli 2</option>
+                            <option value="Lavash tandir 1">🫓 Lavash tandir 1</option>
+                            <option value="Lavash tandir 2">🫓 Lavash tandir 2</option>
+                            <option value="UFO BURGER">🍔 UFO BURGER</option>
+                            <option value="GAMBURGER 1">🍔 GAMBURGER 1</option>
+                            <option value="GAMBURGER 2">🍔 GAMBURGER 2</option>
+                            <option value="CHIZBURGER">🍔 CHIZBURGER</option>
+                            <option value="DUBL CHIZBURGER">🍔 DUBL CHIZBURGER</option>
+                            <option value="Fri 1">🍟 Fri 1</option>
+                            <option value="Fri 2">🍟 Fri 2</option>
                         </select>
                     </div>
                     <div class="form-group">
@@ -1138,16 +1177,16 @@
             </div>
 
             <footer>
-                <p>PANDA<span>FOOD</span> — neon yetkazib berish 🐼 | <span>2026</span></p>
+                <p>PANDA<span>FOOD</span> — halal yetkazib berish 🐼 | <span>2026</span></p>
             </footer>
         </div>
     </div>
 
-    <!-- МОДАЛЬНОЕ ОКНО С ФОТО -->
+    <!-- МОДАЛЬНОЕ ОКНО (БЕЗ ФОТО) -->
     <div class="modal-overlay" id="modal">
         <div class="modal">
             <button class="close" id="modalClose">✕</button>
-            <img id="modalImage" src="" alt="taom" />
+            <div class="modal-sticker" id="modalSticker">🌭</div>
             <div class="modal-title" id="modalTitle">Nomi</div>
             <div class="modal-price" id="modalPrice">Narxi</div>
             <div class="modal-desc" id="modalDesc">Tavsif</div>
@@ -1179,14 +1218,13 @@
                 link.classList.add('active');
                 Object.values(pages).forEach(p => p.classList.remove('active'));
                 if (pages[pageId]) pages[pageId].classList.add('active');
-                // прокрутка вверх на телефоне
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             });
         });
 
         // -------------------- МОДАЛКА --------------------
         const modal = document.getElementById('modal');
-        const modalImage = document.getElementById('modalImage');
+        const modalSticker = document.getElementById('modalSticker');
         const modalTitle = document.getElementById('modalTitle');
         const modalPrice = document.getElementById('modalPrice');
         const modalDesc = document.getElementById('modalDesc');
@@ -1196,17 +1234,13 @@
 
         document.querySelectorAll('.card[data-title]').forEach(card => {
             card.addEventListener('click', () => {
-                const image = card.dataset.image || '';
+                const sticker = card.dataset.sticker || '🍽️';
                 const title = card.dataset.title || 'Taom';
                 const price = card.dataset.price || '0 so\'m';
                 const desc = card.dataset.desc || 'Mazali taom.';
                 const ingredients = card.dataset.ingredients || 'maxfiy tarkib';
 
-                modalImage.src = image;
-                modalImage.alt = title;
-                modalImage.onerror = function() {
-                    this.src = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect fill=%22%231a1a1a%22 width=%22300%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23666%22 font-size=%2220%22 font-family=%22monospace%22%3E' + image + '%3C/text%3E%3C/svg%3E';
-                };
+                modalSticker.textContent = sticker;
                 modalTitle.textContent = title;
                 modalPrice.textContent = price;
                 modalDesc.textContent = desc;
@@ -1230,7 +1264,6 @@
             if (e.key === 'Escape') closeModal();
         });
 
-        // Кнопка "Заказать" в модалке
         modalOrderBtn.addEventListener('click', () => {
             const dish = modalOrderBtn.dataset.dish || '';
             navLinks.forEach(l => l.classList.remove('active'));
@@ -1304,7 +1337,7 @@
             e.target.reset();
         });
 
-        console.log('🐼 PANDAFOOD — uz tilida + mobil adaptiv!');
+        console.log('🐼 PANDAFOOD — halal, 30 ta taom, stikerlar, uz tili, mobil!');
     </script>
 </body>
 </html>
